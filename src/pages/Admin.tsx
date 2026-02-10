@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { Pencil, Trash2, Plus, LogOut, Eye, EyeOff } from "lucide-react";
+import { Pencil, Trash2, Plus, LogOut, Eye, EyeOff, Lock } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import type { Session } from "@supabase/supabase-js";
 
 interface ProductForm {
@@ -151,127 +152,169 @@ const Admin = () => {
   };
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center pt-24"><div className="animate-pulse text-muted-foreground">Loading...</div></div>;
+    return (
+      <div className="min-h-screen flex items-center justify-center pt-24">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-muted-foreground font-display text-xl"
+        >
+          Loading...
+        </motion.div>
+      </div>
+    );
   }
 
   // Login screen
   if (!session) {
     return (
-      <div className="min-h-screen flex items-center justify-center pt-24 px-6">
-        <div className="w-full max-w-md glass-card rounded-lg p-8">
-          <div className="text-center mb-8">
-            <h1 className="font-display text-3xl font-bold gold-gradient-text">Admin Panel</h1>
+      <div className="min-h-screen flex items-center justify-center pt-24 px-6 particle-bg">
+        <motion.div
+          initial={{ opacity: 0, y: 30, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          className="w-full max-w-md glass-card-hover rounded-xl p-10"
+        >
+          <div className="text-center mb-10">
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.2, type: "spring" }}
+              className="w-16 h-16 mx-auto mb-5 rounded-full border border-primary/30 flex items-center justify-center"
+            >
+              <Lock className="text-primary" size={24} />
+            </motion.div>
+            <h1 className="font-display text-3xl font-bold gold-shimmer-text">Admin Panel</h1>
             <p className="text-muted-foreground text-sm mt-2">Sign in to manage products</p>
           </div>
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form onSubmit={handleLogin} className="space-y-5">
             <div>
-              <label className="text-sm text-muted-foreground mb-1 block">Email</label>
+              <label className="text-sm text-muted-foreground mb-1.5 block font-body tracking-wide">Email</label>
               <Input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="bg-muted border-border"
+                className="bg-muted border-border h-12"
               />
             </div>
             <div>
-              <label className="text-sm text-muted-foreground mb-1 block">Password</label>
+              <label className="text-sm text-muted-foreground mb-1.5 block font-body tracking-wide">Password</label>
               <div className="relative">
                 <Input
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="bg-muted border-border pr-10"
+                  className="bg-muted border-border pr-10 h-12"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
             </div>
-            <Button type="submit" variant="hero" className="w-full" disabled={authLoading}>
+            <Button type="submit" variant="hero" className="w-full h-12 text-base" disabled={authLoading}>
               {authLoading ? "Signing in..." : "Sign In"}
             </Button>
             <Button type="button" variant="ghost" className="w-full text-muted-foreground" onClick={handleSignUp} disabled={authLoading}>
               Create Account
             </Button>
           </form>
-        </div>
+        </motion.div>
       </div>
     );
   }
 
   // Admin dashboard
   return (
-    <div className="pt-24 pb-16 min-h-screen">
+    <div className="pt-24 pb-16 min-h-screen particle-bg">
       <div className="container mx-auto px-6">
-        <div className="flex items-center justify-between mb-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="flex items-center justify-between mb-10"
+        >
           <div>
-            <h1 className="font-display text-3xl font-bold gold-gradient-text">Product Management</h1>
+            <h1 className="font-display text-3xl font-bold gold-shimmer-text">Product Management</h1>
             <p className="text-muted-foreground text-sm mt-1">{session.user.email}</p>
           </div>
-          <Button variant="ghost" onClick={handleLogout} className="text-muted-foreground">
+          <Button variant="ghost" onClick={handleLogout} className="text-muted-foreground hover:text-foreground">
             <LogOut size={18} className="mr-2" /> Sign Out
           </Button>
-        </div>
+        </motion.div>
 
         {/* Product Form */}
-        <div className="glass-card rounded-lg p-6 mb-10">
-          <h2 className="font-display text-xl font-semibold text-foreground mb-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="glass-card-hover rounded-xl p-8 mb-10"
+        >
+          <h2 className="font-display text-xl font-semibold text-foreground mb-6">
             {editingId ? "Edit Product" : "Add New Product"}
           </h2>
           <form
             onSubmit={(e) => { e.preventDefault(); saveMutation.mutate(); }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-4"
+            className="grid grid-cols-1 md:grid-cols-2 gap-5"
           >
             <div>
-              <label className="text-sm text-muted-foreground mb-1 block">Name *</label>
-              <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required className="bg-muted border-border" />
+              <label className="text-sm text-muted-foreground mb-1.5 block">Name *</label>
+              <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required className="bg-muted border-border h-11" />
             </div>
             <div>
-              <label className="text-sm text-muted-foreground mb-1 block">Price *</label>
-              <Input type="number" step="0.01" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} required className="bg-muted border-border" />
+              <label className="text-sm text-muted-foreground mb-1.5 block">Price *</label>
+              <Input type="number" step="0.01" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} required className="bg-muted border-border h-11" />
             </div>
             <div>
-              <label className="text-sm text-muted-foreground mb-1 block">Category</label>
-              <Input value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="bg-muted border-border" placeholder="e.g., Suits, Shirts" />
+              <label className="text-sm text-muted-foreground mb-1.5 block">Category</label>
+              <Input value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="bg-muted border-border h-11" placeholder="e.g., Suits, Shirts" />
             </div>
             <div>
-              <label className="text-sm text-muted-foreground mb-1 block">Size</label>
-              <Input value={form.size} onChange={(e) => setForm({ ...form, size: e.target.value })} className="bg-muted border-border" placeholder="e.g., S, M, L, XL" />
+              <label className="text-sm text-muted-foreground mb-1.5 block">Size</label>
+              <Input value={form.size} onChange={(e) => setForm({ ...form, size: e.target.value })} className="bg-muted border-border h-11" placeholder="e.g., S, M, L, XL" />
             </div>
             <div className="md:col-span-2">
-              <label className="text-sm text-muted-foreground mb-1 block">Description</label>
+              <label className="text-sm text-muted-foreground mb-1.5 block">Description</label>
               <Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="bg-muted border-border" rows={3} />
             </div>
             <div>
-              <label className="text-sm text-muted-foreground mb-1 block">Image Upload</label>
+              <label className="text-sm text-muted-foreground mb-1.5 block">Image Upload</label>
               <Input type="file" accept="image/*" onChange={(e) => setImageFile(e.target.files?.[0] || null)} className="bg-muted border-border" />
             </div>
             <div>
-              <label className="text-sm text-muted-foreground mb-1 block">Or Image URL</label>
-              <Input value={form.image_url} onChange={(e) => setForm({ ...form, image_url: e.target.value })} className="bg-muted border-border" placeholder="https://..." />
+              <label className="text-sm text-muted-foreground mb-1.5 block">Or Image URL</label>
+              <Input value={form.image_url} onChange={(e) => setForm({ ...form, image_url: e.target.value })} className="bg-muted border-border h-11" placeholder="https://..." />
             </div>
-            <div className="md:col-span-2 flex gap-3">
-              <Button type="submit" variant="hero" disabled={saveMutation.isPending}>
+            <div className="md:col-span-2 flex gap-3 pt-2">
+              <Button type="submit" variant="hero" disabled={saveMutation.isPending} className="px-8">
                 <Plus size={16} className="mr-2" />
                 {saveMutation.isPending ? "Saving..." : editingId ? "Update Product" : "Add Product"}
               </Button>
-              {editingId && (
-                <Button type="button" variant="ghost" className="text-muted-foreground" onClick={() => { setEditingId(null); setForm(emptyForm); }}>
-                  Cancel
-                </Button>
-              )}
+              <AnimatePresence>
+                {editingId && (
+                  <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}>
+                    <Button type="button" variant="ghost" className="text-muted-foreground" onClick={() => { setEditingId(null); setForm(emptyForm); }}>
+                      Cancel
+                    </Button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </form>
-        </div>
+        </motion.div>
 
         {/* Products Table */}
-        <div className="glass-card rounded-lg overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="glass-card rounded-xl overflow-hidden"
+        >
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
@@ -287,17 +330,23 @@ const Admin = () => {
               <tbody>
                 {products.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="p-8 text-center text-muted-foreground">No products yet. Add your first product above.</td>
+                    <td colSpan={6} className="p-12 text-center text-muted-foreground">No products yet. Add your first product above.</td>
                   </tr>
                 ) : (
-                  products.map((product) => (
-                    <tr key={product.id} className="border-b border-border/50 hover:bg-muted/30 transition-colors">
+                  products.map((product, i) => (
+                    <motion.tr
+                      key={product.id}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.05 }}
+                      className="border-b border-border/30 hover:bg-muted/20 transition-colors duration-300"
+                    >
                       <td className="p-4">
-                        <div className="w-12 h-12 rounded bg-muted overflow-hidden">
+                        <div className="w-14 h-14 rounded-lg bg-muted overflow-hidden">
                           {product.image_url ? (
                             <img src={product.image_url} alt={product.name} className="w-full h-full object-cover" />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-muted-foreground text-xs">N/A</div>
+                            <div className="w-full h-full flex items-center justify-center text-muted-foreground text-xs font-display">A</div>
                           )}
                         </div>
                       </td>
@@ -307,21 +356,21 @@ const Admin = () => {
                       <td className="p-4 text-muted-foreground text-sm">{product.size || "—"}</td>
                       <td className="p-4 text-right">
                         <div className="flex justify-end gap-2">
-                          <Button variant="ghost" size="icon" onClick={() => startEdit(product)} className="text-muted-foreground hover:text-foreground">
+                          <Button variant="ghost" size="icon" onClick={() => startEdit(product)} className="text-muted-foreground hover:text-primary transition-colors">
                             <Pencil size={16} />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => deleteMutation.mutate(product.id)} className="text-muted-foreground hover:text-destructive">
+                          <Button variant="ghost" size="icon" onClick={() => deleteMutation.mutate(product.id)} className="text-muted-foreground hover:text-destructive transition-colors">
                             <Trash2 size={16} />
                           </Button>
                         </div>
                       </td>
-                    </tr>
+                    </motion.tr>
                   ))
                 )}
               </tbody>
             </table>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );
