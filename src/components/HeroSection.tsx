@@ -48,7 +48,7 @@ const HeroSection = () => {
             transition={{ duration: 1, delay: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="font-display text-6xl md:text-8xl lg:text-9xl font-bold leading-none mb-4"
           >
-            <span className="gold-shimmer-text">AURELIAN</span>
+            <span className="gold-shimmer-text">SMB COUNTURE WORLD</span>
           </motion.h1>
 
           <motion.div

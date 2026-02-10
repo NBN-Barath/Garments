@@ -31,8 +31,9 @@ const Navbar = () => {
       }`}
     >
       <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="font-display text-2xl font-bold tracking-widest gold-shimmer-text">
-          AURELIAN
+        <Link to="/" className="flex items-center gap-3">
+          <img src="/logo.jpg" alt="SMB Counture World" className="h-10 w-10 object-cover rounded" />
+          <span className="font-display text-xl font-bold tracking-widest gold-shimmer-text">SMB COUNTURE WORLD</span>
         </Link>
 
         {/* Desktop */}

@@ -16,7 +16,7 @@ const Footer = () => {
           className="grid grid-cols-1 md:grid-cols-3 gap-12"
         >
           <div>
-            <h3 className="font-display text-2xl font-bold gold-shimmer-text mb-4">AURELIAN</h3>
+            <h3 className="font-display text-2xl font-bold gold-shimmer-text mb-4">SMB COUNTURE WORLD</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">
               Crafting timeless garments with precision tailoring and the finest fabrics since 1987.
             </p>
@@ -42,7 +42,7 @@ const Footer = () => {
           <div>
             <h4 className="font-display text-lg font-semibold text-foreground mb-4">Contact</h4>
             <div className="flex flex-col gap-3 text-muted-foreground text-sm">
-              <p>info@aurelian.com</p>
+              <p>info@smbcountureworld.com</p>
               <p>+1 (555) 123-4567</p>
               <p>123 Fashion Ave, New York, NY</p>
             </div>
@@ -50,7 +50,7 @@ const Footer = () => {
         </motion.div>
         <div className="mt-12 pt-8 border-t border-border/50 text-center">
           <p className="text-muted-foreground text-xs tracking-widest uppercase">
-            © 2026 Aurelian. All rights reserved.
+            © 2026 SMB Counture World. All rights reserved.
           </p>
         </div>
       </div>

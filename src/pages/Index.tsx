@@ -49,7 +49,7 @@ const Index = () => {
           >
             <p className="text-sm tracking-[0.3em] uppercase text-primary mb-4 font-body">Why Choose Us</p>
             <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-3">
-              The Aurelian Difference
+              The SMB Counture Difference
             </h2>
             <div className="h-px w-24 mx-auto gold-line" />
           </motion.div>

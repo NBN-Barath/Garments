@@ -31,11 +31,11 @@ const About = () => {
           >
             <p className="text-sm tracking-[0.3em] uppercase text-primary mb-4 font-body">Our Story</p>
             <h1 className="font-display text-5xl md:text-7xl font-bold text-foreground mb-4">
-              About <span className="gold-shimmer-text">Aurelian</span>
+              About <span className="gold-shimmer-text">SMB Counture World</span>
             </h1>
             <div className="h-px w-24 mx-auto mb-8 gold-line" />
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto leading-relaxed">
-              Founded in 1987, Aurelian was born from a passion for impeccable tailoring and timeless style.
+              Founded in 1987, SMB Counture World was born from a passion for impeccable tailoring and timeless style.
               What began as a small atelier in the heart of New York has grown into a distinguished fashion house,
               renowned for its commitment to quality craftsmanship and elegant design.
             </p>
