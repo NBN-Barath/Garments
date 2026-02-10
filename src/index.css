@@ -72,17 +72,17 @@
   .hero-overlay {
     background: linear-gradient(
       to bottom,
-      hsla(30, 10%, 6%, 0.3) 0%,
-      hsla(30, 10%, 6%, 0.6) 50%,
-      hsla(30, 10%, 6%, 0.95) 100%
+      hsla(30, 10%, 6%, 0.2) 0%,
+      hsla(30, 10%, 6%, 0.5) 40%,
+      hsla(30, 10%, 6%, 0.92) 100%
     );
   }
 
   .gold-gradient-text {
     background: linear-gradient(
       135deg,
-      hsl(40, 60%, 65%) 0%,
-      hsl(40, 55%, 50%) 50%,
+      hsl(40, 60%, 70%) 0%,
+      hsl(40, 55%, 50%) 40%,
       hsl(40, 50%, 35%) 100%
     );
     -webkit-background-clip: text;
@@ -90,57 +90,116 @@
     background-clip: text;
   }
 
-  .gold-border {
-    border-color: hsl(40, 55%, 50%);
+  .gold-shimmer-text {
+    background: linear-gradient(
+      90deg,
+      hsl(40, 60%, 65%) 0%,
+      hsl(45, 80%, 75%) 25%,
+      hsl(40, 55%, 50%) 50%,
+      hsl(45, 80%, 75%) 75%,
+      hsl(40, 60%, 65%) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
   }
 
   .glass-card {
     background: hsla(30, 8%, 10%, 0.8);
-    backdrop-filter: blur(12px);
-    border: 1px solid hsla(40, 55%, 50%, 0.15);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsla(40, 55%, 50%, 0.1);
+  }
+
+  .glass-card-hover {
+    background: hsla(30, 8%, 10%, 0.8);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsla(40, 55%, 50%, 0.1);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .glass-card-hover:hover {
+    border-color: hsla(40, 55%, 50%, 0.35);
+    box-shadow: 
+      0 0 40px hsla(40, 55%, 50%, 0.1),
+      0 20px 60px hsla(30, 10%, 6%, 0.4);
+    transform: translateY(-4px);
   }
 
   .hover-gold-glow {
-    @apply transition-all duration-300;
+    @apply transition-all duration-500;
   }
   .hover-gold-glow:hover {
-    box-shadow: 0 0 30px hsla(40, 55%, 50%, 0.2);
-  }
-}
-
-@layer utilities {
-  .animate-fade-up {
-    animation: fadeUp 0.8s ease-out forwards;
+    box-shadow: 
+      0 0 40px hsla(40, 55%, 50%, 0.15),
+      0 20px 60px hsla(30, 10%, 6%, 0.5);
+    border-color: hsla(40, 55%, 50%, 0.3);
   }
 
-  .animate-fade-up-delay-1 {
-    animation: fadeUp 0.8s ease-out 0.2s forwards;
-    opacity: 0;
+  .gold-line {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(40, 55%, 50%) 50%,
+      transparent 100%
+    );
   }
 
-  .animate-fade-up-delay-2 {
-    animation: fadeUp 0.8s ease-out 0.4s forwards;
-    opacity: 0;
+  .gold-border-gradient {
+    border-image: linear-gradient(
+      135deg,
+      hsl(40, 60%, 65%),
+      hsl(40, 55%, 50%),
+      hsl(40, 50%, 35%)
+    ) 1;
   }
 
-  .animate-fade-up-delay-3 {
-    animation: fadeUp 0.8s ease-out 0.6s forwards;
-    opacity: 0;
+  .particle-bg {
+    background-image: radial-gradient(
+      circle at 20% 50%,
+      hsla(40, 55%, 50%, 0.03) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 50%,
+      hsla(40, 55%, 50%, 0.03) 0%,
+      transparent 50%
+    );
   }
-}
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsla(40, 55%, 50%, 0.4) 50%,
+      transparent 100%
+    );
   }
 }
 
 @keyframes shimmer {
   0% { background-position: -200% center; }
   100% { background-position: 200% center; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes scrollDown {
+  0% { opacity: 0; transform: translateY(-8px); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px hsla(40, 55%, 50%, 0.1); }
+  50% { box-shadow: 0 0 40px hsla(40, 55%, 50%, 0.25); }
 }

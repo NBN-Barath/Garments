@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
+import { motion } from "framer-motion";
 
 const Products = () => {
   const { data: products = [], isLoading } = useQuery({
@@ -15,12 +16,18 @@ const Products = () => {
   });
 
   return (
-    <div className="pt-24 pb-16 min-h-screen">
+    <div className="pt-24 pb-16 min-h-screen particle-bg">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16 pt-8"
+        >
           <p className="text-sm tracking-[0.3em] uppercase text-primary mb-4 font-body">Explore</p>
-          <h1 className="font-display text-4xl md:text-6xl font-bold text-foreground">Our Collection</h1>
-        </div>
+          <h1 className="font-display text-5xl md:text-7xl font-bold text-foreground mb-3">Our Collection</h1>
+          <div className="h-px w-24 mx-auto gold-line" />
+        </motion.div>
 
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -36,18 +43,25 @@ const Products = () => {
             ))}
           </div>
         ) : products.length === 0 ? (
-          <div className="text-center py-20">
-            <p className="font-display text-8xl opacity-10 text-foreground mb-4">A</p>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center py-20"
+          >
+            <div className="font-display text-9xl opacity-5 text-foreground mb-4">A</div>
             <p className="text-muted-foreground text-lg">No products yet. Check back soon!</p>
-          </div>
+          </motion.div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {products.map((product) => (
-              <div
+            {products.map((product, i) => (
+              <motion.div
                 key={product.id}
-                className="group glass-card rounded-lg overflow-hidden hover-gold-glow"
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="group glass-card-hover rounded-lg overflow-hidden"
               >
-                <div className="aspect-[3/4] overflow-hidden bg-muted">
+                <div className="aspect-[3/4] overflow-hidden bg-muted relative">
                   {product.image_url ? (
                     <img
                       src={product.image_url}
@@ -60,12 +74,13 @@ const Products = () => {
                       <span className="font-display text-6xl opacity-20">A</span>
                     </div>
                   )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 </div>
                 <div className="p-5">
                   {product.category && (
                     <p className="text-xs tracking-widest uppercase text-primary mb-1">{product.category}</p>
                   )}
-                  <h3 className="font-display text-lg font-semibold text-foreground">{product.name}</h3>
+                  <h3 className="font-display text-lg font-semibold text-foreground group-hover:text-primary transition-colors duration-300">{product.name}</h3>
                   <p className="text-muted-foreground text-sm mt-1 line-clamp-2">{product.description}</p>
                   <div className="flex items-center justify-between mt-3">
                     <p className="text-primary font-body font-semibold text-lg">${Number(product.price).toFixed(2)}</p>
@@ -76,7 +91,7 @@ const Products = () => {
                     )}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         )}
